@@ -112,7 +112,6 @@ if ($_POST && isset($_POST['delete_account'])) {
     if ($confirm_email !== $_SESSION['user_email']) {
         $message = '<div class="alert alert-danger">L\'email de confirmation ne correspond pas.</div>';
     } elseif ($user && password_verify($confirm_password, $user['password'])) {
-        // Commencer une transaction pour supprimer toutes les données utilisateur
         try {
             $db->beginTransaction();
 
@@ -125,7 +124,7 @@ if ($_POST && isset($_POST['delete_account'])) {
                 $stmt->execute();
             }
 
-            // Supprimer l'utilisateur (sauf s'il est admin)
+            // Supprimer l'utilisateur (sauf admin)
             if ($user['role'] !== 'admin') {
                 $query = "DELETE FROM users WHERE email = :email";
                 $stmt = $db->prepare($query);
@@ -205,7 +204,7 @@ if ($_POST && isset($_POST['delete_account'])) {
                     <div class="card-body">
                         <?php echo $message; ?>
                         
-                        <!-- Section 1: Informations personnelles (Modification) -->
+                        <!-- Modification -->
                         <div class="card info-card mb-4">
                             <div class="card-header bg-light">
                                 <h5 class="mb-0"><i class="bi bi-pencil-square me-2 text-primary"></i>Modifier mes informations personnelles</h5>
@@ -240,7 +239,7 @@ if ($_POST && isset($_POST['delete_account'])) {
                             </div>
                         </div>
 
-                        <!-- Section 2: Informations supplémentaires (Ajout) -->
+                        <!-- Ajout -->
                         <div class="card success-card mb-4">
                             <div class="card-header bg-light">
                                 <h5 class="mb-0"><i class="bi bi-plus-circle me-2 text-success"></i>Ajouter des informations supplémentaires</h5>
@@ -273,7 +272,7 @@ if ($_POST && isset($_POST['delete_account'])) {
                             </div>
                         </div>
 
-                        <!-- Section 3: Voir les informations -->
+                        <!--  Voir les informations -->
                         <div class="card info-card mb-4">
                             <div class="card-header bg-light">
                                 <h5 class="mb-0"><i class="bi bi-eye me-2 text-info"></i>Mes informations complètes</h5>
@@ -328,7 +327,7 @@ if ($_POST && isset($_POST['delete_account'])) {
                             </div>
                         </div>
 
-                        <!-- Section 4: Changer le mot de passe -->
+                        <!-- Changer le mot de passe -->
                         <div class="card warning-card mb-4">
                             <div class="card-header bg-light">
                                 <h5 class="mb-0"><i class="bi bi-key me-2 text-warning"></i>Changer mon mot de passe</h5>
@@ -356,7 +355,7 @@ if ($_POST && isset($_POST['delete_account'])) {
                             </div>
                         </div>
 
-                        <!-- Section 5: Bouton d'administration (seulement pour les admins) -->
+                        <!-- Bouton d'administration (seulement pour les admins) -->
                         <?php if (isAdmin()): ?>
                         <div class="card danger-card mb-4">
                             <div class="card-header bg-light">
@@ -374,7 +373,7 @@ if ($_POST && isset($_POST['delete_account'])) {
                         </div>
                         <?php endif; ?>
 
-                        <!-- Section 6: Supprimer le compte -->
+                        <!--  Supprimer le compte -->
                         <div class="card danger-card">
                             <div class="card-header bg-light">
                                 <h5 class="mb-0"><i class="bi bi-trash me-2 text-danger"></i>Supprimer mon compte</h5>
@@ -414,7 +413,7 @@ if ($_POST && isset($_POST['delete_account'])) {
         </div>
     </main>
 
-    <!-- Footer standard -->
+    <!-- Footer -->
     <footer class="bg-light border-top pt-5 pb-3">
         <div class="container">
             <div class="row text-start text-md-start gy-4">
@@ -519,12 +518,8 @@ if ($_POST && isset($_POST['delete_account'])) {
             
             addMessage(message, true);
             input.value = '';
-            
-            // Afficher l'indicateur de frappe
             typingIndicator.style.display = 'block';
             chat.scrollTop = chat.scrollHeight;
-            
-            // Envoyer la requête à l'assistant
             fetch('assistant_handler.php', {
                 method: 'POST',
                 headers: {
@@ -551,8 +546,6 @@ if ($_POST && isset($_POST['delete_account'])) {
                 sendMessage();
             }
         });
-        
-        // Focus sur l'input quand le modal s'ouvre
         const modal = document.getElementById('assistantModal');
         modal.addEventListener('shown.bs.modal', function() {
             input.focus();

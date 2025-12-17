@@ -30,7 +30,8 @@ if ($_POST && isset($_POST['login'])) {
         if ($user['role'] === 'admin') {
             header("Location: admin/dashboard.php");
         } else {
-            header("Location: index.html");
+            header("Location: index.php");
+
         }
         exit();
     } else {
@@ -44,7 +45,7 @@ if ($_POST && isset($_POST['login'])) {
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Connexion — Libro Online</title>
+    <title>Connexion – Libro Online</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
@@ -85,6 +86,14 @@ if ($_POST && isset($_POST['login'])) {
                             <label class="form-label">Mot de passe</label>
                             <input type="password" name="password" class="form-control" required>
                         </div>
+                        
+                        <!--  LIEN MOT DE PASSE OUBLIÉ -->
+                        <div class="text-end mb-3">
+                            <a href="forgot_password.php" class="text-decoration-none text-primary small">
+                                <i class="fas fa-lock"></i> Mot de passe oublié ?
+                            </a>
+                        </div>
+                        
                         <button type="submit" name="login" class="btn btn-primary w-100">Connexion</button>
                     </form>
 

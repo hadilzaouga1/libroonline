@@ -1,9 +1,9 @@
 const app = {
-    /* --- Catalog page --- */
+    // Catalog page 
     initCatalog() {
-        console.log('📚 Initialisation du catalogue');
+        console.log('Initialisation du catalogue');
         this.setupEventListeners();
-        console.log('✅ Catalogue initialisé avec filtres');
+        console.log(' Catalogue initialisé avec filtres');
     },
 
     setupEventListeners() {
@@ -16,7 +16,7 @@ const app = {
         // Écouter les changements sur l'input de recherche React
         this.setupSearchListener();
         
-        console.log('✅ Événements des filtres configurés');
+        console.log(' Événements des filtres configurés');
     },
 
     setupSearchListener() {
@@ -24,15 +24,14 @@ const app = {
         const searchInput = document.getElementById('react-search-input');
         if (searchInput) {
             searchInput.addEventListener('input', () => this.filterBooks());
-            console.log('✅ Écouteur de recherche configuré');
+            console.log('Écouteur de recherche configuré');
         } else {
-            // Réessayer après un délai si l'input n'est pas encore disponible
             setTimeout(() => this.setupSearchListener(), 100);
         }
     },
 
     filterBooks() {
-        console.log('🎯 filterBooks appelé');
+        console.log(' filterBooks appelé');
         
         let searchInput = document.getElementById('react-search-input');
         let q = '';
@@ -42,7 +41,6 @@ const app = {
             console.log('🔍 Terme de recherche:', q);
         } else {
             console.log('⚠️ Input de recherche non trouvé');
-            // Réessayer après un court délai
             setTimeout(() => {
                 this.filterBooks();
             }, 100);
@@ -102,7 +100,7 @@ const app = {
             if (show) visibleCount++;
         });
 
-        console.log(`✅ Filtrage terminé: ${visibleCount} livres visibles`);
+        console.log(` Filtrage terminé: ${visibleCount} livres visibles`);
         this.sortBooks(sort);
     },
 
@@ -114,7 +112,7 @@ const app = {
             item.style.display !== 'none'
         );
 
-        console.log(`📚 Tri de ${items.length} livres par: ${sortBy}`);
+        console.log(` Tri de ${items.length} livres par: ${sortBy}`);
 
         items.sort((a, b) => {
             let aValue, bValue;
@@ -148,10 +146,8 @@ const app = {
         // Réorganiser les éléments dans le DOM
         items.forEach(item => container.appendChild(item));
         
-        console.log('✅ Tri terminé');
+        console.log(' Tri terminé');
     },
-
-    /* --- Autres fonctions utilitaires --- */
     formatPrice(price) {
         return parseFloat(price).toFixed(3) + ' TND';
     },
@@ -169,7 +165,7 @@ const app = {
 
 // Initialisation
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('🏠 Page catalogue - Initialisation app.js');
+    console.log(' Page catalogue - Initialisation app.js');
     const path = location.pathname.split('/').pop();
     if (path === 'index.php' || path === '' || path === 'catalogue.php') {
         app.initCatalog();

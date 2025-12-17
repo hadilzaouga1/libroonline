@@ -1,8 +1,6 @@
 import sys
 import io
 import os
-
-# SOLUTION ROBUSTE POUR L'ENCODAGE
 def fix_encoding():
     """Forcer l'encodage UTF-8 pour stdout et stderr"""
     try:
@@ -25,8 +23,6 @@ import re
 import logging
 import sys
 from typing import Dict, List, Optional, Tuple, Any
-
-# Désactiver les logs
 logging.basicConfig(level=logging.CRITICAL)
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.CRITICAL)
@@ -90,7 +86,6 @@ class LibroAssistant:
         except Exception:
             return False
 
-    # NOUVELLES FONCTIONNALITÉS AJOUTÉES
     def get_user_stats(self, user_email: str) -> Dict[str, Any]:
         """Obtenir les statistiques de l'utilisateur"""
         try:
@@ -138,7 +133,7 @@ class LibroAssistant:
                 """
                 self.cursor.execute(query, user_interests)
             else:
-                # Livres populaires par défaut
+                # Livres populaires 
                 query = """
                     SELECT b.*, COUNT(r.id) as review_count
                     FROM books b
@@ -196,7 +191,6 @@ class LibroAssistant:
         except Error:
             return {}
 
-    # FONCTIONS EXISTANTES AMÉLIORÉES
     def get_books(self, filters: Dict[str, Any] = None, limit: int = 10) -> List[Dict]:
         try:
             if not self.connect_db():
@@ -330,11 +324,9 @@ class LibroAssistant:
         response += "\n💡 Utilisez 'détails [numéro]' pour plus d'informations sur un livre."
         return response
 
-    # DÉTECTION D'INTENTIONS AMÉLIORÉE
     def process_intent(self, user_message: str) -> Tuple[str, Any]:
         message = user_message.lower().strip()
         
-        # Salutations étendues
         if any(word in message for word in ['bonjour', 'salut', 'hello', 'coucou', 'hey', 'salutations']):
             return ('greeting', None)
         
@@ -343,7 +335,7 @@ class LibroAssistant:
             keyword = self.extract_search_keywords(user_message)
             return ('search', keyword)
         
-        # Recommandations étendues
+        # Recommandations 
         if any(word in message for word in ['recommande', 'suggère', 'conseil', 'propose', 'idée', 'suggestion']):
             category = self.extract_category(user_message)
             return ('recommend', category)
@@ -441,7 +433,7 @@ class LibroAssistant:
             return books[index - 1]
         return None
 
-    # RÉPONSE PRINCIPALE ENRICHIE
+    # RÉPONSE PRINCIPALE 
     def respond(self, user_message: str, session_id: str = None) -> str:
         self.conversation_history.append(('user', user_message))
         
@@ -570,7 +562,7 @@ class LibroAssistant:
                     response = "💡 Dites-moi quels genres vous aimez pour des suggestions plus personnalisées !"
             
             elif intent == 'new':
-                # Livres récemment ajoutés (simulé)
+                # Livres récemment ajoutés 
                 books = self.get_books(limit=6)
                 if books:
                     response = "🆕 Découvrez nos dernières nouveautés:\n\n"
@@ -580,7 +572,7 @@ class LibroAssistant:
                     response = "❌ Aucune nouveauté pour le moment."
             
             elif intent == 'promo':
-                # Livres en promotion (simulé - livres à prix réduit)
+                # Livres en promotion 
                 promo_books = self.get_books(filters={'max_price': 40}, limit=5)
                 if promo_books:
                     response = "🎉 Promotions du moment - Livres à prix réduit:\n\n"

@@ -24,7 +24,7 @@ $user = $userStmt->fetch(PDO::FETCH_ASSOC);
 // Envoyer l'email de confirmation
 $email_sent = false;
 if ($user) {
-    require_once 'notification.php'; // CORRECTION ICI : notification.php au lieu de notification_functions.php
+    require_once 'notification.php'; 
     $email_sent = sendPaymentConfirmation($user['email'], $user['name'], $amount, $transaction_id);
 }
 

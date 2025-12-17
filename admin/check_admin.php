@@ -1,5 +1,5 @@
 <?php
-// check_admin.php - Vérifier le statut admin
+// Vérifier le statut admin
 require_once 'config.php';
 
 $database = new Database();

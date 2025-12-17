@@ -36,7 +36,7 @@ $active_borrows = $db->query("SELECT COUNT(*) FROM user_library WHERE type = 'bo
 
 // Calculer les emprunts expirés
 $expired_borrows = 0;
-$now = time() * 1000; // Timestamp en millisecondes
+$now = time() * 1000; 
 foreach ($borrows as $borrow) {
     $return_date = $borrow['date'] + (7 * 24 * 60 * 60 * 1000); // +7 jours en millisecondes
     if ($now > $return_date) {
@@ -116,7 +116,7 @@ foreach ($borrows as $borrow) {
                                     </thead>
                                     <tbody>
                                         <?php foreach ($borrows as $borrow): 
-                                            $borrow_date = $borrow['date'] / 1000; // Convertir en secondes
+                                            $borrow_date = $borrow['date'] / 1000;
                                             $return_date_timestamp = $borrow_date + (7 * 24 * 60 * 60); // +7 jours
                                             $borrow_date_formatted = date('d/m/Y', $borrow_date);
                                             $return_date_formatted = date('d/m/Y', $return_date_timestamp);

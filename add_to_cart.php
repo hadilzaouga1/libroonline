@@ -17,7 +17,7 @@ if ($_POST && isset($_POST['book_id']) && isset($_POST['type'])) {
         $type = $_POST['type'];
         $user_email = $_SESSION['user_email'];
         
-        // Vérifier si le livre existe et est disponible
+        // Vérifier si le livre existe est disponible
         $bookQuery = "SELECT * FROM books WHERE id = :book_id";
         $bookStmt = $pdo->prepare($bookQuery);
         $bookStmt->execute([':book_id' => $book_id]);
@@ -75,7 +75,7 @@ if ($_POST && isset($_POST['book_id']) && isset($_POST['type'])) {
             }
             
             // AJOUTER L'EMPRUNT DANS LA BASE DE DONNÉES
-            $current_time = time() * 1000; // Timestamp en millisecondes
+            $current_time = time() * 1000; 
             $expiry_time = $current_time + (7 * 24 * 60 * 60 * 1000); // +7 jours en millisecondes
             
             $insertQuery = "INSERT INTO user_library (user_email, book_id, type, date, expiry_date) 
@@ -87,8 +87,6 @@ if ($_POST && isset($_POST['book_id']) && isset($_POST['type'])) {
                 ':date' => $current_time,
                 ':expiry_date' => $expiry_time
             ]);
-            
-            // Vérifier que l'insertion a réussi
             if ($insertStmt->rowCount() > 0) {
                 $_SESSION['message'] = "Livre emprunté avec succès pour 7 jours!";
                 error_log("✅ Emprunt enregistré : user_email=$user_email, book_id=$book_id, date=$current_time");
@@ -146,12 +144,12 @@ if ($_POST && isset($_POST['book_id']) && isset($_POST['type'])) {
         exit();
         
     } catch(PDOException $e) {
-        error_log("❌ Erreur emprunt: " . $e->getMessage());
+        error_log(" Erreur emprunt: " . $e->getMessage());
         $_SESSION['error'] = "Erreur lors de l'emprunt: " . $e->getMessage();
         header("Location: " . ($_SERVER['HTTP_REFERER'] ?? 'index.php'));
         exit();
     } catch(Exception $e) {
-        error_log("❌ Erreur emprunt: " . $e->getMessage());
+        error_log(" Erreur emprunt: " . $e->getMessage());
         $_SESSION['error'] = "Erreur: " . $e->getMessage();
         header("Location: " . ($_SERVER['HTTP_REFERER'] ?? 'index.php'));
         exit();

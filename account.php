@@ -15,7 +15,6 @@ $user = $userStmt->fetch(PDO::FETCH_ASSOC);
 
 // Vérifier si l'utilisateur existe
 if (!$user) {
-    // Rediriger vers la déconnexion si l'utilisateur n'existe pas
     header("Location: logout.php");
     exit();
 }
@@ -177,7 +176,7 @@ $assistant_available = isAssistantAvailable();
             <div class="row text-start text-md-start gy-4">
                 <div class="col-md-3">
                     <h5 class="fw-bold mb-3 text-dark">LibroOnline</h5>
-                    <p class="mb-0 text-dark">Bibliothèque numérique moderne permettant de découvrir, consulter, acheter ou emprunter des livres en ligne facilement.</p>
+                    <p class="mb-0 text-dark">Libro Online est une bibliothèque numérique moderne permettant de découvrir, consulter, acheter ou emprunter des livres en ligne facilement.</p>
                 </div>
                 <div class="col-md-3">
                     <h5 class="fw-bold mb-3 text-dark">Liens rapides</h5>
@@ -239,8 +238,6 @@ $assistant_available = isAssistantAvailable();
             
             addMessage(message, true);
             input.value = '';
-            
-            // Afficher l'indicateur de frappe
             typingIndicator.style.display = 'block';
             chat.scrollTop = chat.scrollHeight;
             

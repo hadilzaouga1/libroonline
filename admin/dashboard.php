@@ -11,8 +11,6 @@ if (isset($_GET['logout'])) {
     header("Location: login.php");
     exit();
 }
-
-// Statistiques avec gestion des valeurs NULL
 $stats = [
     'total_books' => $db->query("SELECT COUNT(*) FROM books")->fetchColumn() ?: 0,
     'total_users' => $db->query("SELECT COUNT(*) FROM users")->fetchColumn() ?: 0,

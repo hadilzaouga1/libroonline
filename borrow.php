@@ -21,8 +21,8 @@ if (isset($_SESSION['user_email'])) {
     $stmt->execute();
     $borrows = $stmt->fetchAll(PDO::FETCH_ASSOC);
     
-    // Debug: Vérifier ce qui est récupéré
-    error_log("📚 Emprunts récupérés pour " . $_SESSION['user_email'] . ": " . count($borrows));
+    // Vérifier ce qui est récupéré
+    error_log(" Emprunts récupérés pour " . $_SESSION['user_email'] . ": " . count($borrows));
 }
 
 // Traitement du retour de livre
@@ -65,7 +65,7 @@ if ($_POST && isset($_POST['return_book']) && isset($_SESSION['user_email'])) {
         exit();
         
     } catch(PDOException $e) {
-        error_log("❌ Erreur retour: " . $e->getMessage());
+        error_log(" Erreur retour: " . $e->getMessage());
         $_SESSION['error'] = "Erreur lors du retour: " . $e->getMessage();
         header("Location: borrow.php");
         exit();
@@ -165,7 +165,7 @@ if ($_POST && isset($_POST['return_book']) && isset($_SESSION['user_email'])) {
     <?php else: ?>
         <div class="row g-4" id="borrowGrid">
             <?php 
-            $now = time() * 1000; // Timestamp en millisecondes
+            $now = time() * 1000; 
             foreach ($borrows as $borrow): 
                 $borrow_date = $borrow['date'];
                 $expiry_date = $borrow['expiry_date'] ?? ($borrow_date + (7 * 24 * 60 * 60 * 1000));

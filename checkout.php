@@ -112,7 +112,7 @@ if ($_POST && isset($_POST['process_payment'])) {
             
             $pdo->commit();
             
-            // Envoyer un email de confirmation (optionnel)
+            // Envoyer un email de confirmation 
             if (file_exists('notification.php')) {
                 require_once 'notification.php';
                 sendPaymentConfirmation(
@@ -398,16 +398,12 @@ if ($_POST && isset($_POST['payment_method'])) {
                 detailsElement.classList.remove('d-none');
             }
         }
-        
-        // Initialiser l'affichage au chargement
         document.addEventListener('DOMContentLoaded', function() {
             const selectedMethod = document.querySelector('input[name="payment_method"]:checked');
             if (selectedMethod) {
                 selectPaymentMethod(selectedMethod.value);
             }
         });
-
-        // Empêcher la soumission du formulaire si des champs requis ne sont pas remplis
         document.getElementById('paymentForm').addEventListener('submit', function(e) {
             const selectedMethod = document.querySelector('input[name="payment_method"]:checked');
             if (!selectedMethod) {

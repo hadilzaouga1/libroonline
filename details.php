@@ -24,7 +24,7 @@ try {
         exit();
     }
     
-    // Récupérer les recommandations (même catégorie, limit 4)
+    // Récupérer les recommandations
     $recQuery = "SELECT * FROM books WHERE category = :category AND id != :id AND available = 1 LIMIT 4";
     $recStmt = $db->prepare($recQuery);
     $recStmt->execute([
@@ -506,7 +506,7 @@ $assistant_available = isAssistantAvailable();
             <div class="row text-start text-md-start gy-4">
                 <div class="col-md-3">
                     <h5 class="fw-bold mb-3 text-dark">LibroOnline</h5>
-                    <p class="mb-0 text-dark">Bibliothèque numérique moderne permettant de découvrir, consulter, acheter ou emprunter des livres en ligne facilement.</p>
+                    <p class="mb-0 text-dark">Libro Online est une bibliothèque numérique moderne permettant de découvrir, consulter, acheter ou emprunter des livres en ligne facilement.</p>
                 </div>
                 <div class="col-md-3">
                     <h5 class="fw-bold mb-3 text-dark">Liens rapides</h5>
@@ -546,7 +546,6 @@ $assistant_available = isAssistantAvailable();
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Système de notation par étoiles
         document.addEventListener('DOMContentLoaded', function() {
             const stars = document.querySelectorAll('.star-rating .bi-star');
             const selectedRating = document.getElementById('selectedRating');
@@ -556,8 +555,6 @@ $assistant_available = isAssistantAvailable();
                     star.addEventListener('click', function() {
                         const rating = this.getAttribute('data-rating');
                         selectedRating.value = rating;
-                        
-                        // Mettre à jour l'affichage des étoiles
                         stars.forEach(s => {
                             const starRating = s.getAttribute('data-rating');
                             if (starRating <= rating) {
@@ -582,8 +579,6 @@ $assistant_available = isAssistantAvailable();
                         });
                     });
                 });
-                
-                // Réinitialiser au survol de la zone
                 document.getElementById('starRating').addEventListener('mouseleave', function() {
                     const currentRating = selectedRating.value;
                     stars.forEach(s => {
@@ -652,8 +647,6 @@ $assistant_available = isAssistantAvailable();
                     sendMessage();
                 }
             });
-            
-            // Focus sur l'input quand le modal s'ouvre
             const modal = document.getElementById('assistantModal');
             modal.addEventListener('shown.bs.modal', function() {
                 input.focus();

@@ -1,6 +1,6 @@
 // Fichier d'intégration React pour la recherche
 document.addEventListener('DOMContentLoaded', function() {
-    console.log('🚀 Initialisation de la recherche React...');
+    console.log(' Initialisation de la recherche React...');
     const searchRoot = document.getElementById('react-search-root');
     
     if (searchRoot) {
@@ -20,15 +20,15 @@ document.addEventListener('DOMContentLoaded', function() {
         scriptReactDOM.crossOrigin = true;
 
         scriptReact.onload = () => {
-            console.log('✅ React chargé');
+            console.log(' React chargé');
             scriptReactDOM.onload = () => {
-                console.log('✅ ReactDOM chargé');
+                console.log('ReactDOM chargé');
                 
                 // Charger Babel pour JSX
                 const scriptBabel = document.createElement('script');
                 scriptBabel.src = 'https://unpkg.com/@babel/standalone/babel.min.js';
                 scriptBabel.onload = () => {
-                    console.log('✅ Babel chargé');
+                    console.log('Babel chargé');
                     loadSearchBarComponent();
                 };
                 document.head.appendChild(scriptBabel);
@@ -41,8 +41,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
 function loadSearchBarComponent() {
     console.log('Chargement du composant SearchBar...');
-    
-    // Créer un script pour le composant SearchBar avec JSX
     const script = document.createElement('script');
     script.type = 'text/babel';
     script.innerHTML = `
@@ -61,7 +59,6 @@ function loadSearchBarComponent() {
                 )
                 .slice(0, 5);
 
-            // Cacher suggestions si on clique ailleurs
             useEffect(() => {
                 function handleClick(e) {
                     if (suggestionsRef.current && !suggestionsRef.current.contains(e.target)) {
@@ -74,7 +71,7 @@ function loadSearchBarComponent() {
 
             // Recherche en temps réel
             useEffect(() => {
-                console.log('🔍 Recherche:', query);
+                console.log(' Recherche:', query);
                 if (onSearch) {
                     onSearch(query);
                 }
@@ -95,7 +92,7 @@ function loadSearchBarComponent() {
                         type: "search",
                         id: "react-search-input",
                         className: "form-control",
-                        placeholder: "🔍 Rechercher un livre, auteur...",
+                        placeholder: "Rechercher un livre, auteur...",
                         value: query,
                         onChange: (e) => setQuery(e.target.value),
                         onFocus: () => setShowSuggestions(true),
@@ -109,8 +106,6 @@ function loadSearchBarComponent() {
                         React.createElement('i', { className: "bi bi-search" })
                     )
                 ),
-
-                // Suggestions
                 showSuggestions && query.length > 1 && React.createElement('div', {
                     ref: suggestionsRef,
                     className: "search-suggestions",
@@ -218,7 +213,7 @@ function loadSearchBarComponent() {
 
                 // Fonction de recherche pour filtrer les livres
                 function handleSearch(query) {
-                    console.log('🔍 Recherche déclenchée:', query);
+                    console.log('Recherche déclenchée:', query);
                     
                     // Mettre à jour la valeur de l'input de recherche
                     const searchInput = document.getElementById('react-search-input');
@@ -228,10 +223,10 @@ function loadSearchBarComponent() {
                     
                     // Déclencher le filtrage via app.js
                     if (window.app && window.app.filterBooks) {
-                        console.log('✅ Déclenchement de filterBooks');
+                        console.log(' Déclenchement de filterBooks');
                         window.app.filterBooks();
                     } else {
-                        console.log('❌ app.filterBooks non disponible');
+                        console.log(' app.filterBooks non disponible');
                     }
                 }
 
@@ -242,7 +237,7 @@ function loadSearchBarComponent() {
                     onSearch: handleSearch
                 }));
                 
-                console.log('✅ Recherche React initialisée avec succès');
+                console.log(' Recherche React initialisée avec succès');
             }
         }, 100);
     `;

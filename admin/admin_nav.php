@@ -1,11 +1,4 @@
 <?php
-// Gestion de la déconnexion
-if (isset($_GET['logout'])) {
-    session_destroy();
-    header("Location: login.php");
-    exit();
-}
-
 // Déterminer la page active
 $current_page = basename($_SERVER['PHP_SELF']);
 
@@ -50,7 +43,7 @@ $assistant_available = isAssistantAvailable();
                 <a class="nav-link" href="../index.php" target="_blank">
                     <i class="bi bi-eye me-1"></i>Voir le site
                 </a>
-                <a class="nav-link text-warning" href="?logout=1">
+                <a class="nav-link text-warning" href="../logout.php">
                     <i class="bi bi-box-arrow-right me-1"></i>Déconnexion
                 </a>
             </div>

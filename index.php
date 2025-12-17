@@ -48,21 +48,37 @@ if (isset($_SESSION['user_email'])) {
         ];
     }
 }
+$categories = [];
+$categoryMap = [];
+foreach ($books as $book) {
+    if (!empty($book['category']) && !in_array($book['category'], $categories)) {
+        $categories[] = $book['category'];
+        $categoryMap[$book['category']] = true;
+    }
+}
+sort($categories);
 
-// Récupérer les catégories 
-$categoriesQuery = "SELECT DISTINCT category FROM books ORDER BY category";
-$categoriesStmt = $db->query($categoriesQuery);
-$categories = $categoriesStmt->fetchAll(PDO::FETCH_COLUMN);
+// Récupérer les langues UNIQUES des livres ACTUELS
+$languages = [];
+$languageMap = [];
+foreach ($books as $book) {
+    if (!empty($book['language']) && !in_array($book['language'], $languages)) {
+        $languages[] = $book['language'];
+        $languageMap[$book['language']] = true;
+    }
+}
+sort($languages);
 
-// Récupérer les langues 
-$languagesQuery = "SELECT DISTINCT language FROM books ORDER BY language";
-$languagesStmt = $db->query($languagesQuery);
-$languages = $languagesStmt->fetchAll(PDO::FETCH_COLUMN);
-
-// Récupérer les genres 
-$gendersQuery = "SELECT DISTINCT gender FROM books WHERE gender IS NOT NULL AND gender != '' ORDER BY gender";
-$gendersStmt = $db->query($gendersQuery);
-$genders = $gendersStmt->fetchAll(PDO::FETCH_COLUMN);
+// Récupérer les genres UNIQUES des livres ACTUELS
+$genders = [];
+$genderMap = [];
+foreach ($books as $book) {
+    if (!empty($book['gender']) && !in_array($book['gender'], $genders)) {
+        $genders[] = $book['gender'];
+        $genderMap[$book['gender']] = true;
+    }
+}
+sort($genders);
 
 // Récupérer le compteur du panier si l'utilisateur est connecté
 $cart_count = 0;
@@ -95,7 +111,7 @@ $assistant_available = isAssistantAvailable();
       
       <div class="d-flex ms-auto me-3">
         <div id="react-search-root">
-          <!-- La recherche React sera injectée ici -->
+          <!-- La recherche React sera injectée -->
           <div class="input-group">
             <input
                 type="search"
@@ -297,6 +313,12 @@ $assistant_available = isAssistantAvailable();
   <header class="container py-4 text-center">
     <h1 class="fw-bold text-primary">Catalogue — Découvre des milliers de livres</h1>
     <p class="text-muted">Acheter, emprunter, ajouter à la wishlist et lire en ligne.</p>
+    <small class="text-muted">
+      <i class="bi bi-info-circle"></i> 
+      <?php echo count($books); ?> livre(s) disponibles | 
+      <?php echo count($categories); ?> catégorie(s) | 
+      <?php echo count($languages); ?> langue(s)
+    </small>
   </header>
 
   <div class="container mb-4 d-flex justify-content-center">
@@ -357,6 +379,13 @@ $assistant_available = isAssistantAvailable();
       </div>
     <?php endif; ?>
 
+    <!-- Bouton pour rafraîchir les filtres -->
+    <div class="text-end mb-3">
+      <button id="refreshFilters" class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-arrow-clockwise"></i> Rafraîchir les filtres
+      </button>
+    </div>
+
     <div id="booksGrid" class="row g-4">
       <?php if (empty($books)): ?>
         <div class="col-12 text-center">
@@ -402,11 +431,14 @@ $assistant_available = isAssistantAvailable();
           $canBorrow = !$hasBorrowedBefore && !$hasPurchased && $book['available'];
           $canBuy = !$hasPurchased && $book['available'];
         ?>
-        <div class="col-6 col-md-3" 
+        <div class="col-6 col-md-3 book-item" 
              data-category="<?php echo htmlspecialchars($book['category']); ?>" 
              data-language="<?php echo htmlspecialchars($book['language']); ?>"
              data-gender="<?php echo htmlspecialchars($book['gender'] ?? ''); ?>"
-             data-available="<?php echo $book['available'] ? 'available' : 'unavailable'; ?>">
+             data-available="<?php echo $book['available'] ? 'available' : 'unavailable'; ?>"
+             data-title="<?php echo htmlspecialchars(strtolower($book['title'])); ?>"
+             data-author="<?php echo htmlspecialchars(strtolower($book['author'])); ?>"
+             data-price="<?php echo $book['price']; ?>">
           <div class="book-card">
             <img src="<?php echo htmlspecialchars($book['cover']); ?>" 
                  class="book-cover" 
@@ -424,6 +456,30 @@ $assistant_available = isAssistantAvailable();
                 <span class="badge-status badge-unavailable">Indisponible</span>
               <?php endif; ?>
             </div>
+
+            <!-- Afficher le genre cible si défini -->
+            <?php if (!empty($book['gender'])): ?>
+            <div class="mb-2">
+              <span class="badge 
+                <?php 
+                  switch($book['gender']) {
+                    case 'femme': echo 'bg-pink'; break;
+                    case 'homme': echo 'bg-blue'; break;
+                    case 'tous': echo 'bg-green'; break;
+                    default: echo 'bg-secondary';
+                  }
+                ?> text-white">
+                <?php 
+                  switch($book['gender']) {
+                    case 'femme': echo '👩 Femme'; break;
+                    case 'homme': echo '👨 Homme'; break;
+                    case 'tous': echo '👥 Tous'; break;
+                    default: echo htmlspecialchars($book['gender']);
+                  }
+                ?>
+              </span>
+            </div>
+            <?php endif; ?>
 
             <div class="book-actions">
               <!-- Formulaire ACHETER -->
@@ -532,7 +588,7 @@ $assistant_available = isAssistantAvailable();
       <div class="row text-start text-md-start gy-4">
         <div class="col-md-3">
           <h5 class="fw-bold mb-3 text-dark">LibroOnline</h5>
-          <p class="mb-0 text-dark">Bibliothèque numérique moderne permettant de découvrir, consulter, acheter ou emprunter des livres en ligne facilement.</p>
+          <p class="mb-0 text-dark">Libro Online est une bibliothèque numérique moderne permettant de découvrir, consulter, acheter ou emprunter des livres en ligne facilement.</p>
         </div>
         <div class="col-md-3">
           <h5 class="fw-bold mb-3 text-dark">Liens rapides</h5>
@@ -574,6 +630,156 @@ $assistant_available = isAssistantAvailable();
   <script src="js/search-react.js"></script> 
   <script src="js/app.js"></script>
   
+  <script>
+  // Filtrage et tri des livres
+  document.addEventListener('DOMContentLoaded', function() {
+    const bookItems = document.querySelectorAll('.book-item');
+    const filterCategory = document.getElementById('filterCategory');
+    const filterAvailability = document.getElementById('filterAvailability');
+    const filterGender = document.getElementById('filterGender');
+    const filterLang = document.getElementById('filterLang');
+    const sortBy = document.getElementById('sortBy');
+    const refreshFiltersBtn = document.getElementById('refreshFilters');
+    
+    // Fonction pour filtrer les livres
+    function filterBooks() {
+      const categoryValue = filterCategory.value;
+      const availabilityValue = filterAvailability.value;
+      const genderValue = filterGender.value;
+      const langValue = filterLang.value;
+      
+      let visibleCount = 0;
+      
+      bookItems.forEach(item => {
+        const category = item.getAttribute('data-category');
+        const availability = item.getAttribute('data-available');
+        const gender = item.getAttribute('data-gender');
+        const language = item.getAttribute('data-language');
+        
+        let show = true;
+        
+        // Filtre par catégorie
+        if (categoryValue && category !== categoryValue) {
+          show = false;
+        }
+        
+        // Filtre par disponibilité
+        if (availabilityValue && availability !== availabilityValue) {
+          show = false;
+        }
+        
+        // Filtre par genre
+        if (genderValue && gender !== genderValue) {
+          show = false;
+        }
+        
+        // Filtre par langue
+        if (langValue && language !== langValue) {
+          show = false;
+        }
+        
+        if (show) {
+          item.style.display = 'block';
+          visibleCount++;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+      
+      // Trier les livres
+      sortBooks();
+      const noBooksMessage = document.querySelector('.no-books-message');
+      if (visibleCount === 0) {
+        if (!noBooksMessage) {
+          const message = document.createElement('div');
+          message.className = 'col-12 text-center no-books-message';
+          message.innerHTML = `
+            <div class="alert alert-warning">
+              <i class="bi bi-exclamation-triangle me-2"></i>
+              Aucun livre ne correspond à vos critères de filtrage.
+            </div>
+          `;
+          document.getElementById('booksGrid').appendChild(message);
+        }
+      } else {
+        if (noBooksMessage) {
+          noBooksMessage.remove();
+        }
+      }
+    }
+    
+    // Fonction pour trier les livres
+    function sortBooks() {
+      const sortValue = sortBy.value;
+      const container = document.getElementById('booksGrid');
+      const items = Array.from(document.querySelectorAll('.book-item[style*="display: block"]'));
+      
+      items.sort((a, b) => {
+        let aValue, bValue;
+        
+        switch(sortValue) {
+          case 'title':
+            aValue = a.getAttribute('data-title');
+            bValue = b.getAttribute('data-title');
+            return aValue.localeCompare(bValue);
+            
+          case 'author':
+            aValue = a.getAttribute('data-author');
+            bValue = b.getAttribute('data-author');
+            return aValue.localeCompare(bValue);
+            
+          case 'price':
+            aValue = parseFloat(a.getAttribute('data-price'));
+            bValue = parseFloat(b.getAttribute('data-price'));
+            return aValue - bValue;
+            
+          case 'category':
+            aValue = a.getAttribute('data-category');
+            bValue = b.getAttribute('data-category');
+            return aValue.localeCompare(bValue);
+            
+          default:
+            return 0;
+        }
+      });
+      items.forEach(item => {
+        container.appendChild(item);
+      });
+    }
+    
+    // Écouter les changements de filtres
+    filterCategory.addEventListener('change', filterBooks);
+    filterAvailability.addEventListener('change', filterBooks);
+    filterGender.addEventListener('change', filterBooks);
+    filterLang.addEventListener('change', filterBooks);
+    sortBy.addEventListener('change', sortBooks);
+    
+    // Rafraîchir la page pour mettre à jour les filtres
+    refreshFiltersBtn.addEventListener('click', function() {
+      location.reload();
+    });
+    
+    // Recherche en temps réel
+    const searchInput = document.getElementById('react-search-input');
+    if (searchInput) {
+      searchInput.addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+        
+        bookItems.forEach(item => {
+          const title = item.getAttribute('data-title');
+          const author = item.getAttribute('data-author');
+          
+          if (title.includes(searchTerm) || author.includes(searchTerm)) {
+            item.style.display = 'block';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    }
+  });
+  </script>
+  
   <?php if ($assistant_available): ?>
   <script>
   document.addEventListener('DOMContentLoaded', function() {
@@ -596,12 +802,8 @@ $assistant_available = isAssistantAvailable();
       
       addMessage(message, true);
       input.value = '';
-      
-      // Afficher l'indicateur de frappe
       typingIndicator.style.display = 'block';
       chat.scrollTop = chat.scrollHeight;
-      
-      // Envoyer la requête à l'assistant
       fetch('assistant_handler.php', {
         method: 'POST',
         headers: {
@@ -628,8 +830,6 @@ $assistant_available = isAssistantAvailable();
         sendMessage();
       }
     });
-    
-    // Focus sur l'input quand le modal s'ouvre
     const modal = document.getElementById('assistantModal');
     modal.addEventListener('shown.bs.modal', function() {
       input.focus();

@@ -180,7 +180,7 @@ if (isset($_SESSION['error'])) {
       <div class="row text-start text-md-start gy-4">
         <div class="col-md-3">
           <h5 class="fw-bold mb-3">LibroOnline</h5>
-          <p class="mb-0">Bibliothèque numérique moderne permettant de découvrir, consulter, acheter ou emprunter des livres en ligne facilement.</p>
+          <p class="mb-0">Libro Online est une bibliothèque numérique moderne permettant de découvrir, consulter, acheter ou emprunter des livres en ligne facilement.</p>
         </div>
         <div class="col-md-3">
           <h5 class="fw-bold mb-3">Liens rapides</h5>

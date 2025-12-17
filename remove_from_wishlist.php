@@ -25,7 +25,6 @@ if ($_POST && isset($_POST['book_id'])) {
     }
 }
 
-// Rediriger vers la page précédente ou la wishlist
 if (isset($_SERVER['HTTP_REFERER'])) {
     header("Location: " . $_SERVER['HTTP_REFERER']);
 } else {

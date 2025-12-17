@@ -12,8 +12,6 @@ export default function SearchBar({ books, onSearch }) {
             book.author.toLowerCase().includes(query.toLowerCase())
         )
         .slice(0, 5);
-
-    // Cacher suggestions si on clique ailleurs
     useEffect(() => {
         function handleClick(e) {
             if (suggestionsRef.current && !suggestionsRef.current.contains(e.target)) {
@@ -59,8 +57,6 @@ export default function SearchBar({ books, onSearch }) {
                     <i className="bi bi-search"></i>
                 </button>
             </div>
-
-            {/* Suggestions */}
             {showSuggestions && query.length > 1 && (
                 <div
                     ref={suggestionsRef}

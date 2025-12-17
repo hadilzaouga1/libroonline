@@ -251,7 +251,7 @@ if (isset($_SESSION['error'])) {
             <div class="row text-start text-md-start gy-4">
                 <div class="col-md-3">
                     <h5 class="fw-bold mb-3">LibroOnline</h5>
-                    <p class="mb-0">Bibliothèque numérique moderne permettant de découvrir, consulter, acheter ou emprunter des livres en ligne facilement.</p>
+                    <p class="mb-0">Libro Online est une bibliothèque numérique moderne permettant de découvrir, consulter, acheter ou emprunter des livres en ligne facilement.</p>
                 </div>
                 <div class="col-md-3">
                     <h5 class="fw-bold mb-3">Liens rapides</h5>
@@ -358,12 +358,8 @@ if (isset($_SESSION['error'])) {
             
             addMessage(message, true);
             input.value = '';
-            
-            // Afficher l'indicateur de frappe
             typingIndicator.style.display = 'block';
             chat.scrollTop = chat.scrollHeight;
-            
-            // Envoyer la requête à l'assistant
             fetch('assistant_handler.php', {
                 method: 'POST',
                 headers: {
@@ -390,8 +386,6 @@ if (isset($_SESSION['error'])) {
                 sendMessage();
             }
         });
-        
-        // Focus sur l'input quand le modal s'ouvre
         const modal = document.getElementById('assistantModal');
         modal.addEventListener('shown.bs.modal', function() {
             input.focus();

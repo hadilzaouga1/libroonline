@@ -26,7 +26,7 @@ class Database {
 
 // Configuration de l'assistant Libro
 define('ASSISTANT_ENABLED', true);
-define('PYTHON_PATH', 'C:\Users\hadil\AppData\Local\Programs\Thonny\python.exe'); // Ou le chemin complet vers python.exe si nécessaire
+define('PYTHON_PATH', 'C:\Users\hadil\AppData\Local\Programs\Thonny\python.exe'); 
 define('ASSISTANT_SCRIPT_PATH', __DIR__ . '/libro_assistant.py');
 
 function isAdmin() {
@@ -87,7 +87,7 @@ function askAssistant($message) {
 
     try {
         $command = escapeshellcmd(PYTHON_PATH . ' ' . ASSISTANT_SCRIPT_PATH . ' "' . addslashes($message) . '"');
-        $output = shell_exec($command . ' 2>&1'); // Capturer stderr aussi
+        $output = shell_exec($command . ' 2>&1'); 
 
         error_log("Command: " . $command);
         error_log("Output: " . $output);
@@ -104,19 +104,7 @@ function askAssistant($message) {
 // Vérifier si l'assistant est disponible
 function isAssistantAvailable() {
     if (!ASSISTANT_ENABLED) return false;
-    
-    // Pour les tests, retournez toujours true
     return true;
-    
-    /*
-    try {
-        $test_command = escapeshellcmd(PYTHON_PATH . ' --version');
-        $output = shell_exec($test_command);
-        return !empty($output);
-    } catch (Exception $e) {
-        return false;
-    }
-    */
 }
 function getAssistantConversations($user_email = null, $limit = 10) {
     $database = new Database();
@@ -278,7 +266,6 @@ class DatabaseBackup {
             ];
         }
         
-        // Trier par date (plus récent en premier)
         usort($backups, function($a, $b) {
             return $b['modified'] - $a['modified'];
         });

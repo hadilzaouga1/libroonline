@@ -17,7 +17,7 @@ $transactions = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 // Calculer les statistiques avec gestion des valeurs NULL
 $total_revenue_result = $db->query("SELECT SUM(total_amount) FROM transactions WHERE status = 'completed'")->fetchColumn();
-$total_revenue = $total_revenue_result ?: 0; // Si NULL, mettre 0
+$total_revenue = $total_revenue_result ?: 0;
 
 $total_orders = $db->query("SELECT COUNT(*) FROM transactions")->fetchColumn() ?: 0;
 $pending_orders = $db->query("SELECT COUNT(*) FROM transactions WHERE status = 'pending'")->fetchColumn() ?: 0;
