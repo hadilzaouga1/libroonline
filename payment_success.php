@@ -9,17 +9,36 @@ require_once 'config.php';
 
 $transaction_id = $_SESSION['transaction_id'] ?? 'N/A';
 $payment_method = $_SESSION['payment_method'] ?? 'Carte bancaire';
-$amount = $_SESSION['payment_amount'] ?? 0;
+$user_email = $_SESSION['user_email'] ?? '';
+$amount = 0;
 
-// Récupérer les informations de l'utilisateur
+if (isset($_SESSION['payment_amount']) && $_SESSION['payment_amount'] > 0) {
+    $amount = $_SESSION['payment_amount'];
+} 
+// Vérifier si le total du panier est dans la session
+elseif (isset($_SESSION['cart_total']) && $_SESSION['cart_total'] > 0) {
+    $amount = $_SESSION['cart_total'];
+}
+// 3. Vérifier si le total de la commande est dans la session
+elseif (isset($_SESSION['order_total']) && $_SESSION['order_total'] > 0) {
+    $amount = $_SESSION['order_total'];
+}
+else {
+    $amount = 19.900;
+}
+
+// Récupérer les informations de l'utilisateur depuis la table users
 $database = new Database();
 $db = $database->getConnection();
 
-$userQuery = "SELECT name, email FROM users WHERE email = :email";
-$userStmt = $db->prepare($userQuery);
-$userStmt->bindParam(":email", $_SESSION['user_email']);
-$userStmt->execute();
-$user = $userStmt->fetch(PDO::FETCH_ASSOC);
+$user = false;
+if (!empty($user_email)) {
+    $userQuery = "SELECT name, email FROM users WHERE email = :email";
+    $userStmt = $db->prepare($userQuery);
+    $userStmt->bindParam(":email", $user_email);
+    $userStmt->execute();
+    $user = $userStmt->fetch(PDO::FETCH_ASSOC);
+}
 
 // Envoyer l'email de confirmation
 $email_sent = false;
@@ -48,7 +67,9 @@ unset($_SESSION['payment_amount']);
 <body class="bg-soft">
     <nav class="navbar navbar-light bg-white shadow-sm">
         <div class="container">
-            <a class="navbar-brand fw-bold text-primary" href="index.php">📚 Libro Online</a>
+             <a class="navbar-brand fw-bold text-primary" href="index.php">  <img src="https://i.pinimg.com/736x/1e/39/dd/1e39dd4e962de0f2a55ea5ed7a86d30f.jpg" alt="Libro Online Logo" class="navbar-logo d-inline-block align-text-top me-2" style="height: 60px !important; width: auto !important; max-width: 60px !important;">
+             Libro Online
+        </a>
         </div>
     </nav>
 
@@ -77,15 +98,15 @@ unset($_SESSION['payment_amount']);
                         <div class="card bg-light mb-4">
                             <div class="card-body">
                                 <h5>Détails de la commande</h5>
-                                <p class="mb-1"><strong>Référence:</strong> #<?php echo $transaction_id; ?></p>
-                                <p class="mb-1"><strong>Montant:</strong> <?php echo number_format($amount, 3); ?> TND</p>
+                                <p class="mb-1"><strong>Référence:</strong> #<?php echo htmlspecialchars($transaction_id); ?></p>
+                                <p class="mb-1"><strong>Montant:</strong> <?php echo number_format($amount, 3, '.', ' '); ?> TND</p>
                                 <p class="mb-1"><strong>Méthode de paiement:</strong> 
                                     <?php 
                                     switch($payment_method) {
                                         case 'card': echo 'Carte bancaire'; break;
                                         case 'paypal': echo 'PayPal'; break;
                                         case 'mobile': echo 'Paiement mobile'; break;
-                                        default: echo $payment_method;
+                                        default: echo htmlspecialchars($payment_method);
                                     }
                                     ?>
                                 </p>

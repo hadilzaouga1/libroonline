@@ -19,6 +19,14 @@ a { text-decoration: none; }
 h1,h2,h3 { color: var(--primary); }
 .navbar-brand { font-size: 1.05rem; }
 
+/* Logo dans la navbar - PETITE TAILLE */
+.navbar-brand img {
+    height: 30px !important;
+    width: auto;
+    max-width: 80px;
+    object-fit: contain;
+}
+
 /* cards */
 .card, .list-group .list-group-item {
   border-radius: 8px;
@@ -281,7 +289,167 @@ footer .footer-bottom p {
   padding: 0 !important;
 }
 
+/* Styles pour les cartes de statistiques et section admin */
+.stat-card {
+  border-radius: 10px;
+  padding: 20px;
+  color: white;
+  transition: transform 0.2s;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+.admin-section {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 15px;
+  padding: 30px;
+  color: white;
+  margin-bottom: 30px;
+}
+.action-btn {
+  transition: all 0.3s;
+}
+.action-btn:hover {
+  transform: scale(1.05);
+}
+.stats-container {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.stat-card {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    border-radius: 12px;
+    color: white;
+    font-family: "Poppins", sans-serif;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}
+
+.stat-left {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-number {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.stat-title {
+    font-size: 15px;
+    margin-top: 5px;
+}
+
+.stat-icon {
+    font-size: 55px;
+    opacity: 0.85;
+}
+
+/* Couleurs */
+.card-books {
+    background: linear-gradient(135deg, #3f51b5, #673ab7);
+}
+
+.card-orders {
+    background: linear-gradient(135deg, #ff8bd5, #ff416c);
+}
+
+.card-loans {
+    background: linear-gradient(135deg, #2196f3, #00e5ff);
+}
+
+/* Assistant Button */
+.assistant-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+    
+.assistant-modal .modal-dialog {
+    max-width: 400px;
+    margin: 0;
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    height: 600px;
+}
+    
+.assistant-chat {
+    height: 400px;
+    overflow-y: auto;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+    
+.message {
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    max-width: 80%;
+}
+    
+.user-message {
+    background: #007bff;
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 2px;
+}
+    
+.assistant-message {
+    background: white;
+    border: 1px solid #dee2e6;
+    margin-right: auto;
+    border-bottom-left-radius: 2px;
+}
+    
+.typing-indicator {
+    display: none;
+    padding: 10px;
+    font-style: italic;
+    color: #6c757d;
+}
+
 /*  MEDIA QUERIES RESPONSIVE  */
+
+/* Logo responsive */
+@media (max-width: 768px) {
+    .navbar-brand img {
+        height: 25px !important;
+        max-width: 60px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar-brand img {
+        height: 20px !important;
+        max-width: 50px;
+    }
+}
 
 /* Mobile très petit (≤ 360px) */
 @media (max-width: 360px){
@@ -512,147 +680,4 @@ footer .fa-envelope {
   #react-search-root .search-input {
     min-width: 100% !important;
   }
-}
-.assistant-btn {
-        position: fixed;
-        bottom: 20px;
-        right: 20px;
-        z-index: 1000;
-        width: 60px;
-        height: 60px;
-        border-radius: 50%;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.5rem;
-    }
-    
-    .assistant-modal .modal-dialog {
-        max-width: 400px;
-        margin: 0;
-        position: fixed;
-        bottom: 90px;
-        right: 20px;
-        height: 600px;
-    }
-    
-    .assistant-chat {
-        height: 400px;
-        overflow-y: auto;
-        padding: 15px;
-        background: #f8f9fa;
-        border-radius: 10px;
-        margin-bottom: 15px;
-    }
-    
-    .message {
-        margin-bottom: 10px;
-        padding: 10px;
-        border-radius: 10px;
-        max-width: 80%;
-    }
-    
-    .user-message {
-        background: #007bff;
-        color: white;
-        margin-left: auto;
-        border-bottom-right-radius: 2px;
-    }
-    
-    .assistant-message {
-        background: white;
-        border: 1px solid #dee2e6;
-        margin-right: auto;
-        border-bottom-left-radius: 2px;
-    }
-    
-    .typing-indicator {
-        display: none;
-        padding: 10px;
-        font-style: italic;
-        color: #6c757d;
-    }
-
-/* Styles pour les cartes de statistiques et section admin */
-.stat-card {
-  border-radius: 10px;
-  padding: 20px;
-  color: white;
-  transition: transform 0.2s;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-}
-.stat-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 15px rgba(0,0,0,0.2);
-}
-.admin-section {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: 15px;
-  padding: 30px;
-  color: white;
-  margin-bottom: 30px;
-}
-.action-btn {
-  transition: all 0.3s;
-}
-.action-btn:hover {
-  transform: scale(1.05);
-}
-.stats-container {
-    display: flex;
-    gap: 20px;
-    margin-top: 20px;
-}
-
-.stat-card {
-    flex: 1;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 25px;
-    border-radius: 12px;
-    color: white;
-    font-family: "Poppins", sans-serif;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.stat-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
-}
-
-.stat-left {
-    display: flex;
-    flex-direction: column;
-}
-
-.stat-number {
-    font-size: 36px;
-    font-weight: 700;
-    line-height: 1;
-}
-
-.stat-title {
-    font-size: 15px;
-    margin-top: 5px;
-}
-
-.stat-icon {
-    font-size: 55px;
-    opacity: 0.85;
-}
-
-/* Couleurs */
-.card-books {
-    background: linear-gradient(135deg, #3f51b5, #673ab7);
-}
-
-.card-orders {
-    background: linear-gradient(135deg, #ff8bd5, #ff416c);
-}
-
-.card-loans {
-    background: linear-gradient(135deg, #2196f3, #00e5ff);
 }

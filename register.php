@@ -69,7 +69,9 @@ if ($_POST && isset($_POST['register'])) {
 <body class="bg-soft">
     <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-2">
         <div class="container">
-            <a class="navbar-brand fw-bold text-primary fs-4" href="index.php">📚 Libro Online</a>
+             <a class="navbar-brand fw-bold text-primary" href="index.php">  <img src="https://i.pinimg.com/736x/1e/39/dd/1e39dd4e962de0f2a55ea5ed7a86d30f.jpg" alt="Libro Online Logo" class="navbar-logo d-inline-block align-text-top me-2" style="height: 60px !important; width: auto !important; max-width: 60px !important;">
+             Libro Online
+        </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navBarLibro">
                 <span class="navbar-toggler-icon"></span>
             </button>

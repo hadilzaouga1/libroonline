@@ -107,7 +107,9 @@ $assistant_available = isAssistantAvailable();
 
   <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
     <div class="container">
-      <a class="navbar-brand fw-bold text-primary" href="index.php">📚 Libro Online</a>
+      <a class="navbar-brand fw-bold text-primary" href="index.php">  <img src="https://i.pinimg.com/736x/1e/39/dd/1e39dd4e962de0f2a55ea5ed7a86d30f.jpg" alt="Libro Online Logo" class="navbar-logo d-inline-block align-text-top me-2" style="height: 60px !important; width: auto !important; max-width: 60px !important;">
+             Libro Online
+        </a>
       
       <div class="d-flex ms-auto me-3">
         <div id="react-search-root">
@@ -312,7 +314,7 @@ $assistant_available = isAssistantAvailable();
 
   <header class="container py-4 text-center">
     <h1 class="fw-bold text-primary">Catalogue — Découvre des milliers de livres</h1>
-    <p class="text-muted">Acheter, emprunter, ajouter à la wishlist et lire en ligne.</p>
+    <p class="text-muted">Acheter, emprunter et ajouter à la wishlist en ligne.</p>
     <small class="text-muted">
       <i class="bi bi-info-circle"></i> 
       <?php echo count($books); ?> livre(s) disponibles | 
